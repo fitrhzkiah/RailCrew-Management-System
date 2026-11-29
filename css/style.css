@@ -70,10 +70,13 @@ a {
 
 /* SIDEBAR */
 
-/*design sidebar navigation*/
+/*design sidebar navigation (sticky + scroll supaya semua menu nampak)*/
 .sidebar {
     width: 250px;
-    min-height: 100vh;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
     background-color: var(--navy);
     padding: 25px 18px;
     color: var(--white);
@@ -307,6 +310,13 @@ tbody tr:hover {
     background-color: #F7F9F8;
 }
 
+/*mesej bila table tiada data*/
+.empty-row {
+    text-align: center;
+    color: var(--text-grey);
+    padding: 25px 15px;
+}
+
 
 /* SEARCH AND INPUT */
 
@@ -374,6 +384,25 @@ input, select, textarea {
     color: #B64A4A;
 }
 
+/*status untuk train run / request lain*/
+.status-scheduled,
+.status-assigned {
+    background-color: #DCEBEA;
+    color: #3F6F6B;
+}
+
+.status-completed,
+.status-approved {
+    background-color: #E1F1E8;
+    color: #347A53;
+}
+
+.status-cancelled,
+.status-rejected {
+    background-color: #FBE4E4;
+    color: #B64A4A;
+}
+
 
 /* NOTIFICATION */
 
@@ -397,6 +426,11 @@ input, select, textarea {
     color: var(--teal);
     font-size: 17px;
     margin-top: 3px;
+}
+
+/*warna icon untuk amaran (warning)*/
+.notification-item.warning i {
+    color: var(--gold);
 }
 
 /*styling notification message*/
@@ -427,5 +461,26 @@ input, select, textarea {
     /*adjust spacing main content*/
     .main-content {
         padding: 20px;
+    }
+}
+
+/*untuk phone*/
+@media screen and (max-width: 768px) {
+
+    /*sidebar duduk atas, main content bawah*/
+    .main-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
     }
 }

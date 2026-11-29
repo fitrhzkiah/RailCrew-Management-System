@@ -1,9 +1,7 @@
-/* DASHBOARD STATISTICS*/
-
-/*susun 4 cards in 1 line*/
+/*susun 6 cards: 3 setiap line*/
 .dashboard-cards {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
     margin-bottom: 25px;
 }
@@ -48,6 +46,17 @@
     flex-shrink: 0;
 }
 
+/*variasi warna icon: merah (inactive) dan gold (pending)*/
+.dashboard-card .card-icon-red {
+    background-color: #FBE4E4;
+    color: #B64A4A;
+}
+
+.dashboard-card .card-icon-gold {
+    background-color: #FFF1D6;
+    color: #A87820;
+}
+
 /*styling main number dlm statistic cards*/
 .dashboard-card h2 {
     font-family: 'Poppins', sans-serif;
@@ -58,8 +67,18 @@
     margin: 0;
 }
 
+/*susun butang shortcut dalam satu baris*/
+.quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
 
-/*DASHBOARD LOWER SECTION*/
+/*jarak icon dengan text dalam butang*/
+.quick-links .btn i {
+    margin-right: 6px;
+}
 
 /*susun 2 bahagian side by side*/
 .dashboard-lower {
@@ -69,8 +88,13 @@
     align-items: start;
 }
 
-
-/*SECTION TITLE*/
+/*susun train runs dan crew summary secara menegak*/
+.dashboard-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
 
 /*susun title and extra element dlm 1 line*/
 .section-title {
@@ -88,8 +112,14 @@
     color: var(--navy);
 }
 
-
-/*UPCOMING TRAIN RUNS*/
+/*heading dalam card bahagian bawah*/
+.dashboard-lower .card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 14px;
+}
 
 /*design container untuk jadual train runs*/
 .train-section {
@@ -98,6 +128,7 @@
     border-radius: 10px;
     border: 1px solid var(--light-grey);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    min-width: 0;
 }
 
 /*jarak between title section dengan jadual*/
@@ -105,8 +136,40 @@
     margin-top: 10px;
 }
 
+/*susun 3 kotak ringkasan dalam satu baris*/
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
 
-/*NOTIFICATION SECTION*/
+/*design setiap kotak ringkasan*/
+.summary-item {
+    background-color: var(--off-white);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+}
+
+/*nombor besar dalam kotak ringkasan*/
+.summary-item h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    color: var(--navy);
+}
+
+/*label bawah nombor*/
+.summary-item p {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--text-grey);
+    margin-top: 4px;
+}
+
+/*warna nombor: hijau (ok) dan merah (masalah)*/
+.text-green { color: #347A53 !important; }
+.text-red   { color: #B64A4A !important; }
+
 
 /*design container notification*/
 .notification-section {
@@ -115,6 +178,7 @@
     border-radius: 10px;
     border: 1px solid var(--light-grey);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    min-width: 0;
 }
 
 /*susunan bila tak ada notification*/
@@ -124,7 +188,7 @@
     color: var(--text-grey);
 }
 
-/*styling bila ada notifikasi*/
+/*icon bila tak ada notifikasi*/
 .no-notification i {
     font-size: 30px;
     color: var(--teal);
@@ -137,18 +201,25 @@
     font-size: 13px;
 }
 
+@media screen and (max-width: 1200px) {
 
-/* DASHBOARD RESPONSIVE */
-
-@media screen and (max-width: 1100px) {
-
-    /*tukar 4 cards kepada 2 cards setiap line*/
+    /*tukar 3 cards kepada 2 cards setiap line*/
     .dashboard-cards {
         grid-template-columns: repeat(2, 1fr);
     }
 
     /*susun train runs dan notifications menegak*/
     .dashboard-lower {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-grid {
         grid-template-columns: 1fr;
     }
 }

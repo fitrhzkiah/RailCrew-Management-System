@@ -1,9 +1,9 @@
 <?php
 session_start();
-require_once 'config/db.php';
+require_once __DIR__ . '/includes/account-db.php';
 
 if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'Admin') {
-    header("Location: login.php");
+    header("Location: login.html");
     exit();
 }
 $admin_name = $_SESSION['full_name'] ?? 'Admin';

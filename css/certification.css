@@ -1,0 +1,177 @@
+/* Certification form */
+.certification-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.certification-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.certification-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+}
+
+.certification-form input,
+.certification-form select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--light-grey);
+    border-radius: 7px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+}
+
+.certification-form input:focus,
+.certification-form select:focus {
+    outline: none;
+    border-color: var(--teal);
+}
+
+/* Full width form field */
+.certification-form .full-width {
+    grid-column: 1 / -1;
+}
+
+/* Certification buttons */
+.certification-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Certification table */
+.certification-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.certification-table th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 13px;
+    text-align: left;
+    font-size: 12px;
+}
+
+.certification-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--light-grey);
+    font-size: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .certification-form {
+        grid-template-columns: 1fr;
+    }
+
+    .certification-form .full-width {
+        grid-column: 1;
+    }
+}
+
+
+/* ADD CERTIFICATION FORM */
+
+.certification-form-card {
+    max-width: 950px;
+    margin: 20px auto;
+    padding: 30px;
+}
+
+.certification-form-heading {
+    border-bottom: 1px solid var(--light-grey);
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+}
+
+.certification-form-heading h3 {
+    color: var(--navy);
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 6px;
+}
+
+.certification-form-heading h3 i {
+    color: var(--gold);
+    margin-right: 8px;
+}
+
+.certification-form-heading p {
+    color: var(--text-grey);
+    margin: 0;
+}
+
+.certification-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.certification-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.certification-form .form-group label {
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.certification-form input,
+.certification-form select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--light-grey);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--charcoal);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.certification-form input:focus,
+.certification-form select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(86, 139, 135, 0.12);
+}
+
+.certification-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--light-grey);
+}
+
+.certification-error {
+    color: #b42318;
+    background: #fff1f0;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+}
+
+@media (max-width: 650px) {
+    .certification-form {
+        grid-template-columns: 1fr;
+    }
+
+    .certification-actions {
+        flex-direction: column-reverse;
+    }
+
+    .certification-form-card {
+        padding: 20px;
+    }
+}

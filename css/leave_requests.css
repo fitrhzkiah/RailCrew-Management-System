@@ -1,0 +1,138 @@
+/* Leave application form */
+.leave-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.leave-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.leave-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+}
+
+.leave-form input,
+.leave-form select,
+.leave-form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--light-grey);
+    border-radius: 7px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+}
+
+.leave-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.leave-form input:focus,
+.leave-form select:focus,
+.leave-form textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+}
+
+.leave-form .full-width {
+    grid-column: 1 / -1;
+}
+
+/* Search and filter */
+.leave-filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.leave-filter input,
+.leave-filter select {
+    padding: 10px;
+    border: 1px solid var(--light-grey);
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* Leave table */
+.leave-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leave-table th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 13px;
+    text-align: left;
+    font-size: 12px;
+}
+
+.leave-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--light-grey);
+    font-size: 12px;
+}
+
+/* Status */
+.leave-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.leave-status.pending {
+    background: #FFF1D6;
+    color: #A87820;
+}
+
+.leave-status.approved {
+    background: #E1F2E8;
+    color: #347A53;
+}
+
+.leave-status.rejected {
+    background: #FBE4E4;
+    color: #B64A4A;
+}
+
+/* Action buttons */
+.leave-action {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.leave-action form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .leave-form {
+        grid-template-columns: 1fr;
+    }
+
+    .leave-form .full-width {
+        grid-column: 1;
+    }
+
+    .leave-filter {
+        flex-direction: column;
+    }
+
+    .leave-filter input,
+    .leave-filter select {
+        width: 100%;
+    }
+}

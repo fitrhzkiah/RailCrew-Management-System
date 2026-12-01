@@ -1,3 +1,4 @@
+```php
 <?php
 
 require_once __DIR__ . '/includes/account-auth.php';
@@ -14,6 +15,10 @@ $admin_name = $user['Full_Name'] ?? 'Admin';
 
 $error = "";
 $success = "";
+
+$created_username = "";
+$temporary_password = "";
+
 
 // Department and Job Position options
 $department_positions = [
@@ -55,6 +60,7 @@ $department_positions = [
 
 ];
 
+
 // Default form values
 $staff_id = "";
 $full_name = "";
@@ -63,6 +69,77 @@ $phone = "";
 $department = "";
 $job_position = "";
 $employment_status = "";
+
+
+// Generate username based on full name
+function generateUsername($conn, $full_name)
+{
+    // Convert name to lowercase
+    $base_username = strtolower(trim($full_name));
+
+    // Convert accented characters where possible
+    if (function_exists('iconv')) {
+
+        $converted = iconv(
+            'UTF-8',
+            'ASCII//TRANSLIT//IGNORE',
+            $base_username
+        );
+
+        if ($converted !== false) {
+            $base_username = strtolower($converted);
+        }
+    }
+
+    // Remove spaces, symbols and special characters
+    $base_username = preg_replace('/[^a-z0-9]/', '', $base_username);
+
+    // Fallback if name does not produce a valid username
+    if (empty($base_username)) {
+        $base_username = 'staff';
+    }
+
+    // Limit username length
+    $base_username = substr($base_username, 0, 40);
+
+    $username = $base_username;
+    $counter = 2;
+
+    // Check duplicate username
+    while (true) {
+
+        $check_username = $conn->prepare("
+            SELECT Account_ID
+            FROM user_account
+            WHERE Username = ?
+            LIMIT 1
+        ");
+
+        $check_username->bind_param("s", $username);
+        $check_username->execute();
+
+        $exists = $check_username->get_result()->num_rows > 0;
+
+        $check_username->close();
+
+        if (!$exists) {
+            break;
+        }
+
+        $suffix = (string) $counter;
+
+        $username = substr(
+            $base_username,
+            0,
+            50 - strlen($suffix)
+        ) . $suffix;
+
+        $counter++;
+    }
+
+    return $username;
+}
+
 
 // Form submission
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -74,6 +151,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $department = trim($_POST['department'] ?? '');
     $job_position = trim($_POST['job_position'] ?? '');
     $employment_status = trim($_POST['employment_status'] ?? '');
+
 
     // Validate required fields
     if (
@@ -87,6 +165,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     ) {
 
         $error = "Please complete all required fields.";
+
+    } elseif (strlen($staff_id) > 10) {
+
+        $error = "Staff ID cannot exceed 10 characters.";
+
+    } elseif (strlen($full_name) > 100) {
+
+        $error = "Full name cannot exceed 100 characters.";
 
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
@@ -106,51 +192,166 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } else {
 
-        // Check duplicate Staff ID
-        $check_sql = "SELECT Staff_ID FROM staff WHERE Staff_ID = ?";
+        try {
 
-        $check_stmt = $conn->prepare($check_sql);
-        $check_stmt->bind_param("s", $staff_id);
-        $check_stmt->execute();
+            // Check duplicate Staff ID
+            $check_staff = $conn->prepare("
+                SELECT Staff_ID
+                FROM staff
+                WHERE Staff_ID = ?
+                LIMIT 1
+            ");
 
-        $check_result = $check_stmt->get_result();
+            $check_staff->bind_param("s", $staff_id);
+            $check_staff->execute();
 
-        if ($check_result->num_rows > 0) {
+            $staff_exists = $check_staff->get_result()->num_rows > 0;
 
-            $error = "This Staff ID already exists. Please use another Staff ID.";
+            $check_staff->close();
 
-        } else {
 
-            // Insert new staff
-            $insert_sql = "
-                INSERT INTO staff (
-                    Staff_ID,
-                    Full_Name,
-                    Email,
-                    Phone_Number,
-                    Department,
-                    Job_Position,
-                    Employment_Status
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-            ";
+            // Check whether this Staff ID already has an account
+            $check_account = $conn->prepare("
+                SELECT Account_ID
+                FROM user_account
+                WHERE Staff_ID = ?
+                LIMIT 1
+            ");
 
-            $insert_stmt = $conn->prepare($insert_sql);
+            $check_account->bind_param("s", $staff_id);
+            $check_account->execute();
 
-            $insert_stmt->bind_param(
-                "sssssss",
-                $staff_id,
-                $full_name,
-                $email,
-                $phone,
-                $department,
-                $job_position,
-                $employment_status
-            );
+            $account_exists = $check_account->get_result()->num_rows > 0;
 
-            if ($insert_stmt->execute()) {
+            $check_account->close();
 
-                $success = "New staff has been successfully registered.";
+
+            if ($staff_exists) {
+
+                $error = "This Staff ID already exists. Please use another Staff ID.";
+
+            } elseif ($account_exists) {
+
+                $error = "A login account for this Staff ID already exists.";
+
+            } else {
+
+                // Generate unique Account ID
+                do {
+
+                    $account_id = 'UA' . strtoupper(bin2hex(random_bytes(4)));
+
+                    $check_id = $conn->prepare("
+                        SELECT Account_ID
+                        FROM user_account
+                        WHERE Account_ID = ?
+                        LIMIT 1
+                    ");
+
+                    $check_id->bind_param("s", $account_id);
+                    $check_id->execute();
+
+                    $id_exists = $check_id->get_result()->num_rows > 0;
+
+                    $check_id->close();
+
+                } while ($id_exists);
+
+
+                // Generate username based on staff name
+                $username = generateUsername($conn, $full_name);
+
+
+                // Generate temporary password
+                $temporary_password = rtrim(
+                    strtr(
+                        base64_encode(random_bytes(12)),
+                        '+/',
+                        '-_'
+                    ),
+                    '='
+                );
+
+
+                // Hash temporary password
+                $password_hash = password_hash(
+                    $temporary_password,
+                    PASSWORD_DEFAULT
+                );
+
+
+                // Start database transaction
+                $conn->begin_transaction();
+
+
+                // Insert staff information
+                $insert_staff = $conn->prepare("
+                    INSERT INTO staff (
+                        Staff_ID,
+                        Full_Name,
+                        Email,
+                        Phone_Number,
+                        Department,
+                        Job_Position,
+                        Employment_Status
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                ");
+
+                $insert_staff->bind_param(
+                    "sssssss",
+                    $staff_id,
+                    $full_name,
+                    $email,
+                    $phone,
+                    $department,
+                    $job_position,
+                    $employment_status
+                );
+
+                if (!$insert_staff->execute()) {
+                    throw new Exception("Unable to register staff information.");
+                }
+
+                $insert_staff->close();
+
+
+                // Create login account
+                $insert_account = $conn->prepare("
+                    INSERT INTO user_account (
+                        Account_ID,
+                        Staff_ID,
+                        Username,
+                        Password_Hash,
+                        Account_Role,
+                        Account_Status
+                    )
+                    VALUES (?, ?, ?, ?, 'Staff', 'Active')
+                ");
+
+                $insert_account->bind_param(
+                    "ssss",
+                    $account_id,
+                    $staff_id,
+                    $username,
+                    $password_hash
+                );
+
+                if (!$insert_account->execute()) {
+                    throw new Exception("Unable to create staff login account.");
+                }
+
+                $insert_account->close();
+
+
+                // Commit both insertions
+                $conn->commit();
+
+
+                $success = "Staff has been successfully registered and login account created.";
+
+                $created_username = $username;
+
 
                 // Clear form values
                 $staff_id = "";
@@ -161,19 +362,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $job_position = "";
                 $employment_status = "";
 
-            } else {
-
-                $error = "Unable to register staff. Please try again.";
-
             }
 
-            $insert_stmt->close();
+        } catch (Throwable $e) {
+
+            // Rollback if anything fails
+            $conn->rollback();
+
+            $error = "Unable to register staff and create login account. Please try again.";
 
         }
 
-        $check_stmt->close();
-
     }
+
 }
 
 ?>
@@ -361,14 +562,38 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <?php if (!empty($success)): ?>
 
                 <div class="alert alert-success">
+
                     <i class="fa-solid fa-circle-check"></i>
+
                     <?= htmlspecialchars($success) ?>
+
+                    <br><br>
+
+                    <strong>Login Account Details</strong>
+
+                    <br><br>
+
+                    Username:
+                    <strong><?= htmlspecialchars($created_username) ?></strong>
+
+                    <br>
+
+                    Temporary Password:
+                    <strong><?= htmlspecialchars($temporary_password) ?></strong>
+
+                    <br><br>
+
+                    <small>
+                        Please copy these login details and provide them to the staff member.
+                        The temporary password will not be displayed again after leaving this page.
+                    </small>
 
                     <br><br>
 
                     <a href="staff_management.php">
                         Return to Staff Directory
                     </a>
+
                 </div>
 
             <?php endif; ?>
@@ -549,7 +774,6 @@ function updateJobPositions(selectedPosition = '') {
 
     const selectedDepartment = departmentSelect.value;
 
-    // Reset job position dropdown
     positionSelect.innerHTML = '';
 
     if (!selectedDepartment || !departmentPositions[selectedDepartment]) {
@@ -567,14 +791,12 @@ function updateJobPositions(selectedPosition = '') {
 
     positionSelect.disabled = false;
 
-    // Default option
     const defaultOption = document.createElement('option');
     defaultOption.value = '';
     defaultOption.textContent = 'Select Job Position';
 
     positionSelect.appendChild(defaultOption);
 
-    // Display positions based on selected department
     departmentPositions[selectedDepartment].forEach(position => {
 
         const option = document.createElement('option');
@@ -592,14 +814,10 @@ function updateJobPositions(selectedPosition = '') {
 
 }
 
-// Update when department changes
 departmentSelect.addEventListener('change', function() {
-
     updateJobPositions();
-
 });
 
-// Initial setup
 updateJobPositions(<?= json_encode($job_position) ?>);
 
 </script>

@@ -126,7 +126,7 @@ $restWarningCount = count($restWarnings);
 </style>
 </head>
 <body>
-<div style="padding: 15px 25px"><a href="../../admin_dashboard.html">← Dashboard</a></div>
+<div style="padding: 15px 25px"><a href="../../admin_dashboard.php">← Dashboard</a></div>
 
 <div class="content">
     <div class="heading">

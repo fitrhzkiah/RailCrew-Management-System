@@ -132,7 +132,7 @@ function buildSidebar(role) {
 
             item = document.createElement("a");
 
-            item.href = "admin_dashboard.html";
+            item.href = "admin_dashboard.php";
 
         } else {
 

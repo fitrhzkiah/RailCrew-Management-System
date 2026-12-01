@@ -1,16 +1,22 @@
 <?php
-session_start();
-require_once __DIR__ . '/includes/account-db.php';
 
-if (!isset($_SESSION['user_id']) || ($_SESSION['role'] ?? '') !== 'Admin') {
+require_once __DIR__ . '/includes/account-auth.php';
+
+
+$user = currentUser($conn);
+
+if (!$user || $user['Account_Role'] !== 'Admin') {
+
     header("Location: login.html");
     exit();
 }
-$admin_name = $_SESSION['full_name'] ?? 'Admin';
 
-$MIN_CREW_PER_RUN = 3;      
-$ALERT_DAYS_AHEAD = 7;      
-$CERT_EXPIRY_DAYS = 30;     
+$admin_name = $user['Full_Name'] ?? 'Admin';
+
+
+$MIN_CREW_PER_RUN = 3;
+$ALERT_DAYS_AHEAD = 7;
+$CERT_EXPIRY_DAYS = 30;    
 
 function fetch_value(mysqli $conn, string $sql, $default = 0) {
     try {
@@ -175,7 +181,7 @@ if ($pending_replacements > 0) {
 
         <ul class="sidebar-menu">
 
-            <li><a href="admin-dashboard.php" class="active">
+            <li><a href="admin_dashboard.php" class="active">
                 <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
             </a></li>
 

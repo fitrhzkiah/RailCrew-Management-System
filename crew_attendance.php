@@ -14,7 +14,7 @@ if (!$user) {
 
 // Only staff can access this page
 if ($user['Account_Role'] !== 'Staff') {
-    header("Location: admin_dashboard.html");
+    header("Location: admin_dashboard.php");
     exit;
 }
 

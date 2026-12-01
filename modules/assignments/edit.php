@@ -200,13 +200,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
 
         <div class="form-group">
-            <label>Staff Member</label>
-            <select name="staff_id" required>
+            <label id="staff-label" for="staff-select">Staff Member *</label>
+            <select id="staff-select" name="staff_id" required>
+                <option value="">Select staff member</option>
                 <?php foreach ($staffList as $staff): ?>
                     <option value="<?= e($staff['Staff_ID']) ?>"
                         <?= $staffID === $staff['Staff_ID'] ? 'selected' : '' ?>>
                         <?= e($staff['Full_Name']) ?>
                         — <?= e($staff['Job_Position']) ?>
+                        (<?= e($staff['Staff_ID']) ?>)
                     </option>
                 <?php endforeach; ?>
             </select>
@@ -267,5 +269,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 </main>
 </div>
+<script src="../../js/member4-staff-search.js?v=1"></script>
 </body>
 </html>

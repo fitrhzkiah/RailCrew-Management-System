@@ -214,7 +214,7 @@ function dashboardPage($role) {
 
     if ($role === 'Admin') {
 
-        return 'admin_dashboard.html';
+        return 'admin_dashboard.php';
     }
 
     return 'settings.html';

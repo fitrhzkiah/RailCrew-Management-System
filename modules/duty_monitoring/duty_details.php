@@ -119,18 +119,19 @@ if ($nextDuty) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Duty Details | RailCrew</title>
-<link rel="stylesheet" href="../../css/member4.css">
-<style>
-.container{max-width:850px;margin:25px auto;padding:20px}
-.panel{background:white;padding:20px;border-radius:10px;margin-bottom:18px}
-.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.detail{padding:12px;background:#f8fafc;border-radius:7px}
-.detail small{display:block;color:#64748b;margin-bottom:5px}
-.warning{background:#fee2e2;color:#991b1b;padding:12px;border-radius:7px}
-.good{background:#dcfce7;color:#166534;padding:12px;border-radius:7px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css?v=staff-reference-3">
+<link rel="stylesheet" href="../../css/member4.css?v=staff-reference-3">
+
 </head>
-<body>
+<body class="member4">
+<?php $member4Section = 'duty_monitoring'; $member4Profile = currentUser($conn); ?>
+<div class="main-container">
+<?php require __DIR__ . '/../../includes/member4-sidebar.php'; ?>
+<main class="main-content">
+<div class="navbar"><h2>Duty Details</h2><div class="admin-profile"><i class="fa-solid fa-circle-user"></i><span><?= e($member4Profile['Full_Name'] ?? 'Admin') ?></span></div></div>
+
 
 <div class="container">
     <h1>Duty Details</h1>
@@ -252,5 +253,7 @@ if ($nextDuty) {
     <a href="staff_duties.php">Back to Staff Duty Records</a>
 </div>
 
+</main>
+</div>
 </body>
 </html>

@@ -150,20 +150,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Create Crew Assignment | RailCrew</title>
-<link rel="stylesheet" href="../../css/member4.css">
-<style>
-.form-container{max-width:750px;margin:25px auto;background:white;padding:25px;border-radius:12px}
-.form-group{margin-bottom:17px}
-.form-group label{display:block;margin-bottom:7px;font-weight:600}
-.form-group input,.form-group select{width:100%;padding:11px;border:1px solid #ccc;border-radius:6px}
-.btn{padding:11px 17px;border:0;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
-.btn-primary{background:#1d4ed8;color:white}
-.btn-secondary{background:#e5e7eb;color:#111827}
-.error-box{background:#fee2e2;color:#991b1b;padding:12px;border-radius:6px;margin-bottom:15px}
-.help{color:#666;font-size:13px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css?v=staff-reference-3">
+<link rel="stylesheet" href="../../css/member4.css?v=staff-reference-3">
+
 </head>
-<body>
+<body class="member4">
+<?php $member4Section = 'assignments'; $member4Profile = currentUser($conn); ?>
+<div class="main-container">
+<?php require __DIR__ . '/../../includes/member4-sidebar.php'; ?>
+<main class="main-content">
+<div class="navbar"><h2>Create Crew Assignment</h2><div class="admin-profile"><i class="fa-solid fa-circle-user"></i><span><?= e($member4Profile['Full_Name'] ?? 'Admin') ?></span></div></div>
+
 
 <div class="form-container">
     <h1>Create Crew Assignment</h1>
@@ -188,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="error-box">There are no available train runs. Add a train and route, then create a train run first.</div>
     <?php endif; ?>
 
-    <form method="POST">
+    <form method="POST" class="member4-form">
         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
 
         <div class="form-group">
@@ -258,14 +257,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </select>
         </div>
 
-        <button class="btn btn-primary" type="submit"
+        <div class="form-actions"><button class="btn btn-primary" type="submit"
             <?= (!$staffList || !$trainRuns) ? 'disabled' : '' ?>>
             Save Assignment
         </button>
 
-        <a class="btn btn-secondary" href="index.php">Cancel</a>
+        <a class="btn btn-secondary" href="index.php">Cancel</a></div>
     </form>
 </div>
 
+</main>
+</div>
 </body>
 </html>

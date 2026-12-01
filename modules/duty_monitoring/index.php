@@ -109,26 +109,23 @@ $restWarningCount = count($restWarnings);
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Duty Hours & Rest Monitoring | RailCrew</title>
-<link rel="stylesheet" href="../../css/member4.css">
-<style>
-.content{padding:25px}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:25px 0}
-.card{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px #00000010}
-.card h2{font-size:28px;margin:8px 0}
-.card p{color:#666;margin:0}
-.links{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
-.btn{padding:11px 16px;border-radius:6px;text-decoration:none;display:inline-block}
-.primary{background:#1d4ed8;color:white}
-.secondary{background:#e5e7eb;color:#111827}
-.warning{background:#fee2e2;color:#991b1b;padding:15px;border-radius:8px;margin:15px 0}
-.ok{background:#dcfce7;color:#166534;padding:15px;border-radius:8px;margin:15px 0}
-</style>
-</head>
-<body>
-<div style="padding: 15px 25px"><a href="../../admin_dashboard.php">← Dashboard</a></div>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css?v=staff-reference-3">
+<link rel="stylesheet" href="../../css/dashboard.css">
+<link rel="stylesheet" href="../../css/member4.css?v=staff-reference-3">
 
-<div class="content">
+</head>
+<body class="member4">
+<?php $member4Section = 'duty_monitoring'; $member4Profile = currentUser($conn); ?>
+<div class="main-container">
+<?php require __DIR__ . '/../../includes/member4-sidebar.php'; ?>
+<main class="main-content">
+<div class="navbar"><h2>Duty Hours &amp; Rest</h2><div class="admin-profile"><i class="fa-solid fa-circle-user"></i><span><?= e($member4Profile['Full_Name'] ?? 'Admin') ?></span></div></div>
+
+
+
+<div class="content monitoring-content">
     <div class="heading">
         <div>
             <h1>Duty Hours & Rest Monitoring</h1>
@@ -137,36 +134,30 @@ $restWarningCount = count($restWarnings);
         <a class="btn primary" href="rules.php">Configure Duty Rules</a>
     </div>
 
-    <div class="cards">
-        <div class="card">
-            <p>Active Staff</p>
+    <div class="dashboard-cards">
+        <div class="dashboard-card"><div class="card-top"><p>Active Staff</p><div class="card-icon"><i class="fa-solid fa-users"></i></div></div>
             <h2><?= $totalStaff ?></h2>
         </div>
 
-        <div class="card">
-            <p>Assignments This Week</p>
+        <div class="dashboard-card"><div class="card-top"><p>Assignments This Week</p><div class="card-icon"><i class="fa-solid fa-clipboard-list"></i></div></div>
             <h2><?= $weeklyAssignments ?></h2>
         </div>
 
-        <div class="card">
-            <p>Staff with Daily Hour Warnings</p>
+        <div class="dashboard-card"><div class="card-top"><p>Staff with Daily Hour Warnings</p><div class="card-icon"><i class="fa-solid fa-triangle-exclamation"></i></div></div>
             <h2><?= $dailyWarningCount ?></h2>
         </div>
 
-        <div class="card">
-            <p>Staff with Rest Warnings</p>
+        <div class="dashboard-card"><div class="card-top"><p>Staff with Rest Warnings</p><div class="card-icon"><i class="fa-solid fa-clock"></i></div></div>
             <h2><?= $restWarningCount ?></h2>
         </div>
     </div>
 
     <h2>Current Scheduling Rules</h2>
-    <div class="cards">
-        <div class="card">
-            <p>Maximum Duty Per Day</p>
+    <div class="dashboard-cards rules-cards">
+        <div class="dashboard-card"><div class="card-top"><p>Maximum Duty Per Day</p><div class="card-icon"><i class="fa-solid fa-hourglass-half"></i></div></div>
             <h2><?= e($rules['Max_Duty_Hours']) ?> hours</h2>
         </div>
-        <div class="card">
-            <p>Minimum Rest Between Duties</p>
+        <div class="dashboard-card"><div class="card-top"><p>Minimum Rest Between Duties</p><div class="card-icon"><i class="fa-solid fa-bed"></i></div></div>
             <h2><?= e($rules['Min_Rest_Hours']) ?> hours</h2>
         </div>
     </div>
@@ -206,5 +197,7 @@ $restWarningCount = count($restWarnings);
     </p>
 </div>
 
+</main>
+</div>
 </body>
 </html>

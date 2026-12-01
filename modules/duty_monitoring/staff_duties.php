@@ -192,25 +192,19 @@ if ($validDates) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Staff Duty Records | RailCrew</title>
-<link rel="stylesheet" href="../../css/member4.css">
-<style>
-.content{padding:25px}
-.filters{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0;background:white;padding:18px;border-radius:10px}
-.filters label{display:flex;flex-direction:column;gap:6px}
-.filters input,.filters select{padding:10px;border:1px solid #ccc;border-radius:6px}
-.btn{padding:10px 15px;border:0;border-radius:6px;text-decoration:none;display:inline-block;cursor:pointer}
-.primary{background:#1d4ed8;color:white}
-.secondary{background:#e5e7eb;color:#111827}
-.table-wrap{overflow-x:auto;background:white;padding:10px;border-radius:10px}
-table{width:100%;min-width:1100px;border-collapse:collapse}
-th,td{padding:12px;border-bottom:1px solid #eee;text-align:left;font-size:13px}
-th{background:#f3f4f6}
-.warning{color:#b91c1c;font-weight:600}
-.good{color:#15803d}
-.invalid{background:#fee2e2;color:#991b1b;padding:12px;border-radius:6px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css?v=staff-reference-3">
+<link rel="stylesheet" href="../../css/member4.css?v=staff-reference-3">
+
 </head>
-<body>
+<body class="member4">
+<?php $member4Section = 'duty_monitoring'; $member4Profile = currentUser($conn); ?>
+<div class="main-container">
+<?php require __DIR__ . '/../../includes/member4-sidebar.php'; ?>
+<main class="main-content">
+<div class="navbar"><h2>Staff Duty Records</h2><div class="admin-profile"><i class="fa-solid fa-circle-user"></i><span><?= e($member4Profile['Full_Name'] ?? 'Admin') ?></span></div></div>
+
 
 <div class="content">
     <h1>Staff Duty Records</h1>
@@ -327,5 +321,7 @@ th{background:#f3f4f6}
     </p>
 </div>
 
+</main>
+</div>
 </body>
 </html>

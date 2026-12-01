@@ -87,40 +87,19 @@ function assignmentBadge($status) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Crew Roster & Assignment | RailCrew</title>
-<link rel="stylesheet" href="../../css/member4.css">
-<style>
-.page-content {
-    padding: 0;
-    min-width: 0;
-}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css?v=staff-reference-3">
+<link rel="stylesheet" href="../../css/member4.css?v=staff-reference-3">
 
-.main-content {
-    min-width: 0;
-}
-.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.filter-form{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.filter-form input,.filter-form select{padding:10px;border:1px solid #ccc;border-radius:6px}
-.btn{display:inline-block;padding:9px 14px;border-radius:6px;text-decoration:none;border:0;cursor:pointer}
-.btn-primary{background:#1d4ed8;color:white}
-.btn-edit{background:#e0e7ff;color:#1e40af}
-.btn-delete{background:#fee2e2;color:#991b1b}
-.table-wrap{overflow-x:auto;background:white;border-radius:10px;padding:10px}
-table{width:100%;border-collapse:collapse;min-width:950px}
-th,td{padding:12px;border-bottom:1px solid #eee;text-align:left;font-size:14px}
-th{background:#f3f4f6}
-.alert{padding:12px;border-radius:6px;margin:12px 0}
-.success{background:#dcfce7;color:#166534}
-.error{background:#fee2e2;color:#991b1b}
-@media(max-width:600px){.page-content{padding:12px}}
-</style>
 </head>
-<body>
+<body class="member4">
+<?php $member4Section = 'assignments'; $member4Profile = currentUser($conn); ?>
+<div class="main-container">
+<?php require __DIR__ . '/../../includes/member4-sidebar.php'; ?>
+<main class="main-content">
+<div class="navbar"><h2>Crew Scheduling</h2><div class="admin-profile"><i class="fa-solid fa-circle-user"></i><span><?= e($member4Profile['Full_Name'] ?? 'Admin') ?></span></div></div>
 
-<div class="app-layout">
-
-    <?php require __DIR__ . '/../../includes/member4-sidebar.php'; ?>
-
-    <main class="main-content">
 
 <div class="page-content">
     <div class="page-heading">
@@ -190,7 +169,7 @@ th{background:#f3f4f6}
             <tbody>
             <?php if (!$assignments): ?>
                 <tr>
-                    <td colspan="9">No crew assignments found.</td>
+                    <td colspan="9" class="empty-row">No crew assignments found.</td>
                 </tr>
             <?php else: ?>
                 <?php foreach ($assignments as $row): ?>

@@ -63,22 +63,19 @@ if (isset($_GET['success'])) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Duty Rules | RailCrew</title>
-<link rel="stylesheet" href="../../css/member4.css">
-<style>
-.container{max-width:750px;margin:30px auto;background:white;padding:25px;border-radius:12px}
-.group{margin-bottom:20px}
-.group label{display:block;font-weight:600;margin-bottom:8px}
-.group input{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px}
-.btn{padding:11px 18px;border:0;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
-.primary{background:#1d4ed8;color:white}
-.secondary{background:#e5e7eb;color:#111827}
-.alert{padding:12px;border-radius:6px;margin-bottom:15px}
-.error{background:#fee2e2;color:#991b1b}
-.success{background:#dcfce7;color:#166534}
-.note{background:#eff6ff;color:#1e40af;padding:12px;border-radius:6px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="../../css/style.css?v=staff-reference-3">
+<link rel="stylesheet" href="../../css/member4.css?v=staff-reference-3">
+
 </head>
-<body>
+<body class="member4">
+<?php $member4Section = 'duty_monitoring'; $member4Profile = currentUser($conn); ?>
+<div class="main-container">
+<?php require __DIR__ . '/../../includes/member4-sidebar.php'; ?>
+<main class="main-content">
+<div class="navbar"><h2>Duty Hours &amp; Rest Rules</h2><div class="admin-profile"><i class="fa-solid fa-circle-user"></i><span><?= e($member4Profile['Full_Name'] ?? 'Admin') ?></span></div></div>
+
 
 <div class="container">
     <h1>Duty Hours & Rest Rules</h1>
@@ -105,7 +102,7 @@ if (isset($_GET['success'])) {
         Rest is checked between consecutive train duties.
     </div>
 
-    <form method="POST">
+    <form method="POST" class="member4-form">
         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
 
         <div class="group">
@@ -130,10 +127,12 @@ if (isset($_GET['success'])) {
                    required>
         </div>
 
-        <button type="submit" class="btn primary">Save Duty Rules</button>
-        <a href="index.php" class="btn secondary">Back to Monitoring</a>
+        <div class="form-actions"><button type="submit" class="btn primary">Save Duty Rules</button>
+        <a href="index.php" class="btn secondary">Back to Monitoring</a></div>
     </form>
 </div>
 
+</main>
+</div>
 </body>
 </html>

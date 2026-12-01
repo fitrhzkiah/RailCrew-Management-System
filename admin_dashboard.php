@@ -185,7 +185,7 @@ if ($pending_replacements > 0) {
                 <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
             </a></li>
 
-            <li><a href="staff.php">
+            <li><a href="staff_management.php">
                 <i class="fa-solid fa-id-card"></i><span>Staff Directory</span>
             </a></li>
 
@@ -306,7 +306,7 @@ if ($pending_replacements > 0) {
         </section>
 
         <section class="quick-links">
-            <a href="staff.php" class="btn btn-primary"><i class="fa-solid fa-id-card"></i> Manage Staff</a>
+            <a href="staff_management.php" class="btn btn-primary"><i class="fa-solid fa-id-card"></i> Manage Staff</a>
             <a href="train-operations.php" class="btn btn-primary"><i class="fa-solid fa-route"></i> Train Runs</a>
             <a href="crew-roster.php" class="btn btn-primary"><i class="fa-solid fa-clipboard-list"></i> Crew Roster</a>
             <a href="leave.php" class="btn btn-secondary"><i class="fa-solid fa-calendar-minus"></i> Leave Requests</a>

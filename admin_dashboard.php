@@ -189,11 +189,11 @@ if ($pending_replacements > 0) {
                 <i class="fa-solid fa-id-card"></i><span>Staff Directory</span>
             </a></li>
 
-            <li><a href="train.php">
+            <li><a href="RailCrew/train_management.php">
                 <i class="fa-solid fa-train"></i><span>Train Fleet</span>
             </a></li>
 
-            <li><a href="train-operations.php">
+            <li><a href="RailCrew/train_run_management.php">
                 <i class="fa-solid fa-route"></i><span>Train Operations</span>
             </a></li>
 

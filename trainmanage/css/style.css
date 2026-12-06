@@ -1,0 +1,1022 @@
+
+/* ==========================================
+   1. COLOUR PALETTE
+   ========================================== */
+
+:root {
+    --navy: #263746;
+    --teal: #568B87;
+    --gold: #D5A64A;
+    --off-white: #F5F5F0;
+    --white: #FFFFFF;
+    --charcoal: #343A40;
+    --light-grey: #E8EBE9;
+    --text-grey: #737B80;
+
+    --success-bg: #E1F1E8;
+    --success-text: #347A53;
+
+    --warning-bg: #FFF1D6;
+    --warning-text: #A87820;
+
+    --danger-bg: #FBE4E4;
+    --danger-text: #B64A4A;
+
+    --border-radius: 8px;
+    --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+
+/* ==========================================
+   2. GENERAL STYLING
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: var(--off-white);
+    color: var(--charcoal);
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Poppins', Arial, sans-serif;
+    line-height: 1.3;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   3. MAIN PAGE LAYOUT
+   ========================================== */
+
+/* Shared layout and Member 3 compatibility */
+
+.main-container,
+.rc-layout {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Main content area */
+
+.main-content,
+.rc-main {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 20px;
+
+    /* Railway background with faded overlay */
+    background-image:
+        linear-gradient(
+            rgba(245, 245, 240, 0.82),
+            rgba(245, 245, 240, 0.82)
+        ),
+        url("bg_page.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Content container */
+
+.main-content .container,
+.rc-main .container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+}
+
+
+
+
+/* ==========================================
+   4-6. RAILCREW SIDEBAR
+   Same styling as Admin Dashboard
+========================================== */
+
+.sidebar,
+.rc-sidebar {
+    width: 250px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    background-color: var(--navy);
+    padding: 25px 18px;
+    color: var(--white);
+    flex-shrink: 0;
+}
+
+/* Sidebar logo */
+.sidebar-logo,
+.rc-logo {
+    background-color: rgba(255, 255, 255, 0.864);
+    border-radius: 8px;
+    padding: 5px 8px;
+    margin: 5px auto 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: fit-content;
+    max-width: 100%;
+}
+
+.sidebar-logo img,
+.rc-logo-image {
+    width: 200px;
+    height: 85px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Navigation menu */
+.sidebar-menu {
+    list-style: none;
+}
+
+.sidebar-menu li {
+    margin-bottom: 8px;
+}
+
+/* Navigation links */
+.sidebar-menu a,
+.rc-nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 12px 14px;
+    border-radius: 7px;
+
+    color: var(--white);
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+/* Navigation icons */
+.sidebar-menu a i,
+.rc-nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* Prevent extra padding on menu text */
+.sidebar-menu a span,
+.rc-nav a span {
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+    opacity: 1;
+}
+
+/* Hover */
+.sidebar-menu a:hover,
+.rc-nav a:hover {
+    background-color: var(--teal);
+}
+
+/* Active navigation */
+.sidebar-menu a.active,
+.rc-nav a.active {
+    background-color: var(--teal);
+    font-weight: 600;
+}
+
+.sidebar-logo > a {
+    display: block;
+    line-height: 0;
+}
+
+.sidebar-logo > a img {
+    width: 200px;
+    height: 85px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+
+/* ==========================================
+   7. TOP NAVBAR
+   ========================================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    background-color: rgba(255, 255, 255, 0.95);
+
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.navbar h2 {
+    font-size: 20px;
+    color: var(--navy);
+}
+
+/* Admin profile */
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--navy);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-profile i {
+    font-size: 28px;
+    color: var(--teal);
+}
+
+
+/* ==========================================
+   8. PAGE HEADER
+   ========================================== */
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 26px;
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.page-header p {
+    font-size: 14px;
+    color: var(--text-grey);
+}
+
+
+/* ==========================================
+   9. GENERAL CARDS
+   ========================================== */
+
+.card {
+    background-color: var(--white);
+
+    padding: 22px;
+    border-radius: 10px;
+
+    border: 1px solid var(--light-grey);
+    box-shadow: var(--card-shadow);
+}
+
+/* Member 3 sections */
+
+.train-section,
+.route-section,
+.train-run-section {
+    margin-top: 22px;
+    margin-bottom: 25px;
+}
+
+.train-section h2,
+.route-section h2,
+.train-run-section h2 {
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+/* Spacing for content inside cards */
+
+.card p {
+    margin-bottom: 12px;
+}
+
+
+/* ==========================================
+   10. GENERAL BUTTONS
+   ========================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        filter 0.2s ease;
+}
+
+/* Primary button */
+
+.btn-primary {
+    background-color: var(--teal);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--navy);
+}
+
+/* Secondary button */
+
+.btn-secondary {
+    background-color: var(--light-grey);
+    color: var(--charcoal);
+}
+
+.btn-secondary:hover {
+    background-color: #D5DAD7;
+}
+
+/* Edit button */
+
+.btn-edit {
+    background-color: #E4F0ED;
+    color: #24685F;
+}
+
+.btn-edit:hover {
+    background-color: #CFE4DE;
+}
+
+/* Delete button */
+
+.btn-delete {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.btn-delete:hover {
+    background-color: #F5CCCC;
+}
+
+/* Deactivate / Cancel Run button */
+
+.btn-deactivate {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.btn-deactivate:hover {
+    background-color: #F7E3B7;
+}
+
+/* Disabled buttons */
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   11. TABLE STYLING
+   ========================================== */
+
+/* Allow horizontal scrolling for wide tables */
+
+.table-container,
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* General table layout */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+}
+
+/* Table header */
+
+thead {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+th,
+td {
+    padding: 14px 15px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th {
+    font-weight: 600;
+}
+
+td {
+    border-bottom: 1px solid var(--light-grey);
+}
+
+/* Row hover */
+
+tbody tr:hover {
+    background-color: #F7F9F8;
+}
+
+/* Empty table message */
+
+.empty-message {
+    padding: 25px;
+    text-align: center;
+    color: var(--text-grey);
+}
+
+
+/* ==========================================
+   12. GENERAL SEARCH BOX
+   ========================================== */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background-color: var(--white);
+
+    border: 1px solid var(--light-grey);
+    border-radius: 7px;
+
+    padding: 10px 14px;
+}
+
+.search-box i {
+    color: var(--text-grey);
+}
+
+.search-box input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+
+    font-size: 13px;
+    background: transparent;
+}
+
+
+/* ==========================================
+   13. MEMBER 3 - SEARCH AND FILTER
+   ========================================== */
+
+/* Used for Train, Route and Train Run filters */
+
+.search-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin: 22px 0;
+}
+
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    flex: 1;
+    min-width: 170px;
+}
+
+/* Search labels */
+
+.search-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+/* Search inputs */
+
+.search-field input,
+.search-field select {
+    width: 100%;
+    min-height: 42px;
+
+    padding: 10px 12px;
+
+    background-color: var(--white);
+    color: var(--charcoal);
+
+    border: 1px solid #D5DFDC;
+    border-radius: 7px;
+
+    font-size: 13px;
+}
+
+/* Search focus */
+
+.search-field input:focus,
+.search-field select:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 1px;
+}
+
+/* Search action buttons */
+
+.search-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+
+/* ==========================================
+   14. MEMBER 3 - ADD AND EDIT FORMS
+   ========================================== */
+
+/* Form container */
+
+.form-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Form group */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+/* Inputs */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    background-color: var(--white);
+    color: var(--charcoal);
+
+    border: 1px solid var(--light-grey);
+    border-radius: 7px;
+
+    font-size: 14px;
+}
+
+/* Focus */
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--teal);
+    outline-offset: 1px;
+}
+
+/* Textarea */
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Form action buttons */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+
+/* ==========================================
+   15. MEMBER 3 - RECORD ACTIONS
+   ========================================== */
+
+/* Edit / Delete / Cancel buttons in tables */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Inline forms */
+
+.inline-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+/* Compact action buttons */
+
+.action-buttons .btn {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   16. MEMBER 3 - ROUTE CARDS
+   ========================================== */
+
+/* Optional route overview card layout */
+
+.route-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(240px, 1fr)
+    );
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.route-card {
+    background-color: var(--white);
+
+    padding: 20px;
+    border: 1px solid var(--light-grey);
+    border-radius: 10px;
+
+    box-shadow: var(--card-shadow);
+}
+
+.route-card h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.route-card p {
+    font-size: 13px;
+    color: var(--charcoal);
+    margin-bottom: 9px;
+}
+
+.route-card .action-buttons {
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   17. STATUS LABELS
+   ========================================== */
+
+.status {
+    display: inline-block;
+
+    padding: 5px 10px;
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Active / Completed */
+
+.status-active,
+.status-completed {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+
+/* Pending / Scheduled / Maintenance */
+
+.status-pending,
+.status-scheduled,
+.status-maintenance {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+/* Inactive / Cancelled */
+
+.status-inactive,
+.status-cancelled {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+
+/* ==========================================
+   18. MEMBER 3 - FEEDBACK MESSAGES
+   ========================================== */
+
+/* Success / Error messages */
+
+.success-message,
+.error-message {
+    padding: 13px 16px;
+
+    border-radius: 7px;
+    margin-bottom: 16px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Success */
+
+.success-message {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+
+    border-left: 4px solid var(--success-text);
+}
+
+/* Error */
+
+.error-message {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+
+    border-left: 4px solid var(--danger-text);
+}
+
+
+/* ==========================================
+   19. DASHBOARD NOTIFICATIONS
+   ========================================== */
+
+.notification-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 14px 0;
+    border-bottom: 1px solid var(--light-grey);
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item i {
+    color: var(--teal);
+    font-size: 17px;
+    margin-top: 3px;
+}
+
+.notification-item p {
+    font-size: 13px;
+    color: var(--charcoal);
+}
+
+.notification-item small {
+    display: block;
+
+    color: var(--text-grey);
+    font-size: 11px;
+
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   20. RESPONSIVE DESIGN - TABLETS
+   ========================================== */
+
+@media screen and (max-width: 992px) {
+
+    /* Smaller sidebar */
+
+    .sidebar,
+    .rc-sidebar {
+        width: 210px;
+        min-width: 210px;
+        padding: 20px 12px;
+    }
+
+    /* Main content spacing */
+
+    .main-content,
+    .rc-main {
+        padding: 20px;
+    }
+
+    /* Navbar */
+
+    .navbar {
+        padding: 15px 18px;
+    }
+
+    /* Tables */
+
+    th,
+    td {
+        padding: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   21. RESPONSIVE DESIGN - MOBILE
+   ========================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* Stack sidebar and content vertically */
+
+    .main-container,
+    .rc-layout {
+        flex-direction: column;
+    }
+
+    /* Sidebar full width */
+
+    .sidebar,
+    .rc-sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+    }
+
+    /* Main content */
+
+    .main-content,
+    .rc-main {
+        padding: 15px;
+    }
+
+    /* Navbar */
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 14px;
+    }
+
+    .navbar h2 {
+        font-size: 18px;
+    }
+
+    /* Page header */
+
+    .page-header h1 {
+        font-size: 22px;
+    }
+
+    /* Cards */
+
+    .card {
+        padding: 16px;
+    }
+
+    /* Search and filter */
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .search-actions {
+        width: 100%;
+    }
+
+    /* Forms */
+
+    .form-actions {
+        justify-content: flex-start;
+    }
+
+    /* Route cards */
+
+    .route-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   22. MEMBER 3 - ADD/EDIT PAGE DESIGN
+   ========================================== */
+
+/* White form card */
+.form-card {
+    background-color: var(--white);
+    padding: 30px;
+    border: 1px solid var(--light-grey);
+    border-radius: 10px;
+    box-shadow: var(--card-shadow);
+}
+
+/* Form heading */
+.form-card h2 {
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+/* Short description */
+.form-description {
+    color: var(--text-grey);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* Two-column form layout */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Required field indicator */
+.required {
+    color: var(--danger-text);
+    font-weight: 600;
+}
+
+/* Separate form buttons from fields */
+.form-card .form-actions {
+    padding-top: 20px;
+    border-top: 1px solid var(--light-grey);
+}
+
+/* Responsive form layout */
+@media screen and (max-width: 768px) {
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

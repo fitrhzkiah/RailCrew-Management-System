@@ -13,15 +13,16 @@ if ($id === '') {
     redirect('index.php?error=' . urlencode('Invalid replacement ID.'));
 }
 
-// -------------------------
-// Allowed reasons / statuses
-// -------------------------
 $allowedNextStatuses = ['Assigned', 'Completed', 'Cancelled'];
+
+$errorMessage = '';
+$loadError = '';
 
 // -------------------------
 // Load Replacement Request
 // -------------------------
-try {
+function loadReplacementRequest(PDO $pdo, string $id): ?array
+{
     $stmt = $pdo->prepare("
         SELECT
             cr.Replacement_ID,
@@ -36,9 +37,7 @@ try {
             ca.Assignment_Date,
             ca.Train_Run_ID,
 
-            s.Full_Name AS Original_Staff_Name,
-
-            tr.Train_Run_ID AS Existing_Train_Run_ID
+            s.Full_Name AS Original_Staff_Name
 
         FROM crew_replacement cr
 
@@ -48,15 +47,19 @@ try {
         INNER JOIN staff s
             ON ca.Staff_ID = s.Staff_ID
 
-        LEFT JOIN train_run tr
-            ON ca.Train_Run_ID = tr.Train_Run_ID
-
         WHERE cr.Replacement_ID = ?
         LIMIT 1
     ");
 
     $stmt->execute([$id]);
+
     $request = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    return $request ?: null;
+}
+
+try {
+    $request = loadReplacementRequest($pdo, $id);
 
     if (!$request) {
         redirect('index.php?error=' . urlencode('Replacement request not found.'));
@@ -88,14 +91,20 @@ function getEligibleStandbyCrew(PDO $pdo, array $request): array
         WHERE
             s.Employment_Status = 'Active'
 
+            -- Exclude original assigned staff
             AND s.Staff_ID <> ?
 
+            -- Match replacement staff position
+            AND s.Job_Position = ?
+
+            -- Standby availability
             AND sc.Availability_Status = 'Available'
 
+            -- Standby dates must cover assignment date
             AND sc.Standby_Start_Date <= ?
-
             AND sc.Standby_End_Date >= ?
 
+            -- Certification must be valid on assignment date
             AND EXISTS (
                 SELECT 1
                 FROM certification cert
@@ -104,6 +113,8 @@ function getEligibleStandbyCrew(PDO $pdo, array $request): array
                   AND cert.Expiry_Date >= ?
             )
 
+            -- Candidate must not have another assignment
+            -- on the same date
             AND NOT EXISTS (
                 SELECT 1
                 FROM crew_assignment ca2
@@ -119,6 +130,7 @@ function getEligibleStandbyCrew(PDO $pdo, array $request): array
 
     $stmt->execute([
         $request['Original_Staff_ID'],
+        $request['Duty_Position'],
         $request['Assignment_Date'],
         $request['Assignment_Date'],
         $request['Assignment_Date'],
@@ -130,10 +142,15 @@ function getEligibleStandbyCrew(PDO $pdo, array $request): array
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+// -------------------------
+// Get Eligible Crew
+// -------------------------
 try {
     $eligibleCrew = getEligibleStandbyCrew($pdo, $request);
+
 } catch (Throwable $e) {
     error_log($e->getMessage());
+
     $eligibleCrew = [];
     $loadError = 'Unable to load eligible standby crew.';
 }
@@ -156,7 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $pdo->beginTransaction();
 
-        // Lock request row
+        // Lock replacement request
         $lockStmt = $pdo->prepare("
             SELECT
                 Replacement_ID,
@@ -169,6 +186,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ");
 
         $lockStmt->execute([$id]);
+
         $lockedRequest = $lockStmt->fetch(PDO::FETCH_ASSOC);
 
         if (!$lockedRequest) {
@@ -183,7 +201,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($currentStatus === 'Pending' && $newStatus === 'Assigned') {
 
             if ($replacementStaffID === '') {
-                throw new Exception('Please select a replacement staff member.');
+                throw new Exception(
+                    'Please select a replacement staff member.'
+                );
             }
 
             // Reload assignment information
@@ -191,9 +211,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 SELECT
                     ca.Assignment_ID,
                     ca.Staff_ID AS Original_Staff_ID,
-                    ca.Assignment_Date
+                    ca.Assignment_Date,
+                    ca.Duty_Position
+
                 FROM crew_assignment ca
+
                 WHERE ca.Assignment_ID = ?
+
                 LIMIT 1
             ");
 
@@ -207,11 +231,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new Exception('Crew assignment not found.');
             }
 
-            // Recheck candidate eligibility on the server
+            // Recheck eligibility on the server
             $eligibilityRequest = [
                 'Original_Staff_ID' => $assignment['Original_Staff_ID'],
                 'Assignment_ID' => $assignment['Assignment_ID'],
-                'Assignment_Date' => $assignment['Assignment_Date']
+                'Assignment_Date' => $assignment['Assignment_Date'],
+                'Duty_Position' => $assignment['Duty_Position']
             ];
 
             $eligibleCrew = getEligibleStandbyCrew(
@@ -222,7 +247,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $isEligible = false;
 
             foreach ($eligibleCrew as $crew) {
-                if ($crew['Staff_ID'] === $replacementStaffID) {
+
+                if (
+                    (string)$crew['Staff_ID'] ===
+                    (string)$replacementStaffID
+                ) {
                     $isEligible = true;
                     break;
                 }
@@ -234,11 +263,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 );
             }
 
+            // Assign replacement staff
             $updateStmt = $pdo->prepare("
                 UPDATE crew_replacement
+
                 SET
                     Replacement_Staff_ID = ?,
                     Replacement_Status = 'Assigned'
+
                 WHERE Replacement_ID = ?
             ");
 
@@ -251,11 +283,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // -------------------------
         // Assigned -> Completed
         // -------------------------
-        elseif ($currentStatus === 'Assigned' && $newStatus === 'Completed') {
+        elseif (
+            $currentStatus === 'Assigned'
+            && $newStatus === 'Completed'
+        ) {
 
             $updateStmt = $pdo->prepare("
                 UPDATE crew_replacement
+
                 SET Replacement_Status = 'Completed'
+
                 WHERE Replacement_ID = ?
             ");
 
@@ -272,7 +309,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $updateStmt = $pdo->prepare("
                 UPDATE crew_replacement
+
                 SET Replacement_Status = 'Cancelled'
+
                 WHERE Replacement_ID = ?
             ");
 
@@ -302,12 +341,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $errorMessage = $e->getMessage();
 
-        // Reload request and candidate list after an error
-        $stmt->execute([$id]);
-        $request = $stmt->fetch(PDO::FETCH_ASSOC);
-
+        // Reload request after error
         try {
-            $eligibleCrew = getEligibleStandbyCrew($pdo, $request);
+            $request = loadReplacementRequest($pdo, $id);
+
+            if (!$request) {
+                redirect('index.php?error=' . urlencode('Replacement request not found.'));
+            }
+
+            $eligibleCrew = getEligibleStandbyCrew(
+                $pdo,
+                $request
+            );
+
         } catch (Throwable $ignored) {
             $eligibleCrew = [];
         }
@@ -592,7 +638,8 @@ $currentStatus = $request['Replacement_Status'];
                         <div class="form-alert warning">
                             <i class="fas fa-exclamation-triangle"></i>
                             No eligible standby crew members found.
-                            Please check staff availability, standby dates and valid certifications.
+                            Please check staff position, availability,
+                            standby dates and valid certifications.
                         </div>
 
                     <?php endif; ?>
@@ -642,7 +689,7 @@ $currentStatus = $request['Replacement_Status'];
                                         <option value="<?= e($crew['Staff_ID']) ?>">
                                             <?= e($crew['Full_Name']) ?>
                                             (<?= e($crew['Staff_ID']) ?>)
-                                            - <?= e($crew['Department'] ?? '') ?>
+                                            - <?= e($crew['Job_Position']) ?>
                                         </option>
 
                                     <?php endforeach; ?>
@@ -650,8 +697,9 @@ $currentStatus = $request['Replacement_Status'];
                                 </select>
 
                                 <p class="form-help">
-                                    Only active staff with suitable standby availability
-                                    and a valid certification are displayed.
+                                    Only active staff with matching job positions,
+                                    suitable standby availability and valid
+                                    certifications are displayed.
                                 </p>
 
                             </div>

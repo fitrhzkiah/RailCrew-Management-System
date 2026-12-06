@@ -1,3 +1,4 @@
+
 let csrfToken = "";
 let currentProfile = null;
 
@@ -79,34 +80,34 @@ function buildSidebar(role) {
 
     const adminMenu = [
 
-        ["Dashboard", "fa-gauge-high"],
+        ["Dashboard", "fa-gauge-high", "admin_dashboard.php"],
 
-        ["Staff Directory", "fa-id-card"],
+        ["Staff Directory", "fa-id-card", null],
 
-        ["Train Fleet", "fa-train"],
+        ["Train Fleet", "fa-train", null],
 
-        ["Train Operations", "fa-route"],
+        ["Train Operations", "fa-route", null],
 
-        ["Crew Scheduling", "fa-clipboard-list"],
+        ["Crew Scheduling", "fa-clipboard-list", null],
 
-        ["Attendance Records", "fa-calendar-check"],
+        ["Attendance Records", "fa-calendar-check", "attendance.php"],
 
-        ["Certification", "fa-certificate"],
+        ["Certification", "fa-certificate", null],
 
-        ["Duty Hours & Rest", "fa-clock"],
+        ["Duty Hours & Rest", "fa-clock", null],
 
-        ["Standby Crew", "fa-user-clock"],
+        ["Standby Crew", "fa-user-clock", null],
 
-        ["Leave Requests", "fa-calendar-minus"],
+        ["Leave Requests", "fa-calendar-minus", null],
 
-        ["Crew Replacement", "fa-users-gear"]
+        ["Crew Replacement", "fa-users-gear", null]
     ];
 
     const staffMenu = [
 
-        ["Leave Requests", "fa-calendar-minus"],
+        ["Leave Requests", "fa-calendar-minus", null],
 
-        ["Crew Sign In / Sign Off", "fa-calendar-check"]
+        ["Crew Sign In / Sign Off", "fa-calendar-check", "crew_attendance.php"]
     ];
 
     const menu = role === "Admin"
@@ -120,24 +121,23 @@ function buildSidebar(role) {
 
     // Generate navigation links
 
-    menu.forEach(([label, icon]) => {
+    menu.forEach(([label, icon, url]) => {
 
         const li = document.createElement("li");
 
         let item;
 
-        // Enable Admin Dashboard navigation
+        if (url) {
 
-        if (role === "Admin" && label === "Dashboard") {
+            // Create clickable navigation link
 
             item = document.createElement("a");
 
-            item.href = "admin_dashboard.php";
+            item.href = url;
 
         } else {
 
-            // Other modules remain disabled
-            // until final group integration.
+            // Modules pending group integration
 
             item = document.createElement("span");
 

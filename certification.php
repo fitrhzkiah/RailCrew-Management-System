@@ -52,11 +52,11 @@ $result = mysqli_query($conn, $sql);
                 <i class="fas fa-users"></i> Staff Directory
             </a></li>
 
-            <li><a href="#">
+            <li><a href="trainmanage/train_management.php">
                 <i class="fas fa-train"></i> Train Fleet
             </a></li>
 
-            <li><a href="#">
+            <li><a href="trainmanage/train_run_management.php">
                 <i class="fas fa-route"></i> Train Operations
             </a></li>
 

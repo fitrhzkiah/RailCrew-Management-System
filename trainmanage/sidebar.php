@@ -7,12 +7,9 @@ $currentPage = $currentPage ?? '';
 
     <!-- RailCrew Logo -->
     <div class="sidebar-logo">
-        <a href="../admin_dashboard.php">
             <img
                 src="../image/logo.png"
-                alt="RailCrew Railway Solutions"
-            >
-        </a>
+                alt="RailCrew Railway Solution">
     </div>
 
     <!-- Navigation Menu -->

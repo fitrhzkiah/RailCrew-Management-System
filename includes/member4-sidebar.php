@@ -21,14 +21,14 @@
             </li>
 
             <li>
-                <a href="../../RailCrew/train_management.php">
+                <a href="../../trainmanage/train_management.php">
                     <i class="fa-solid fa-train"></i>
                     <span>Train Fleet</span>
                 </a>
             </li>
 
             <li>
-                <a href="../../RailCrew/train_run_management.php">
+                <a href="../../trainmanage/train_run_management.php">
                     <i class="fa-solid fa-route"></i>
                     <span>Train Operations</span>
                 </a>

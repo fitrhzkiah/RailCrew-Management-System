@@ -1,9 +1,17 @@
 <?php
-session_start();
+require_once __DIR__ . '/../includes/account-auth.php';
 
-// Connect to the database
+// Get logged-in user using RailCrew authentication
+$user = currentUser($conn);
+
+if (!$user || $user['Account_Role'] !== 'Admin') {
+    header('Location: ../login.html');
+    exit();
+}
+
+$admin_name = $user['Full_Name'] ?? 'Admin';
+
 require("db.php");
-
 
 // Create CSRF token for form protection
 if (empty($_SESSION['csrf_token'])) {
@@ -217,31 +225,34 @@ unset(
 
 
 ?>
-
-
 <!DOCTYPE html>
 <html lang="en">
-
-<!-- Font Awesome Icons -->
-<link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
->
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Train Run Management | RailCrew</title>
-<link rel="stylesheet" href="css/style.css">
+    <title>Train Operations | RailCrew</title>
 
+    <!-- Fonts used by RailCrew -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 
+    <!-- Sidebar and navbar icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main RailCrew design -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
+
 <body>
-
-
 <div class="main-container">
 
     <?php
@@ -256,8 +267,12 @@ unset(
             <h2>Train Operations</h2>
 
             <div class="admin-profile">
-                <span>Admin</span>
+                <i class="fa-solid fa-circle-user"></i>
+                <span>
+                    <?= htmlspecialchars($admin_name, ENT_QUOTES, 'UTF-8') ?>
+                </span>
             </div>
+
         </div>
 
         <!-- Page Header -->
@@ -292,9 +307,6 @@ unset(
     </div>
 
 <?php endif; ?>
-
-
-
     <p>
         Manage scheduled railway journeys,
         departure times, arrival times and
@@ -319,8 +331,7 @@ unset(
 <form
     method="GET"
     action="train_run_management.php"
-    class="search-form"
->
+    class="search-form">
 
     <!-- Search Train -->
     <div class="search-field">
@@ -334,8 +345,7 @@ unset(
             id="train_search"
             name="train_search"
             placeholder="Enter train name or number"
-            value="<?= e($trainSearch) ?>"
-        >
+            value="<?= e($trainSearch) ?>">
 
     </div>
 
@@ -380,8 +390,7 @@ unset(
             type="date"
             id="departure_date"
             name="departure_date"
-            value="<?= e($departureDate) ?>"
-        >
+            value="<?= e($departureDate) ?>">
 
     </div>
 
